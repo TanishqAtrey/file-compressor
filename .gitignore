@@ -1,0 +1,14 @@
+# Build output
+out/
+target/
+*.class
+
+# Packaged artifacts
+*.jar
+*.jcz
+
+# OS / editor cruft
+.DS_Store
+*.iml
+.idea/
+.vscode/
