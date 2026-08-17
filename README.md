@@ -298,5 +298,4 @@ block count, since blocks are fully independent.
 - **LZ77 window doesn't cross block boundaries** (see trade-offs above).
 - **No password protection / encryption** — this is a compression format, not an archive-with-security
   format; layering AES-GCM over the final container would be a separate, orthogonal concern.
-- **Two-pass I/O on compression** (one pass for CRC32, one for block reads) — fine for typical files,
-  see trade-offs above for the reasoning.
+- **Two-pass I/O on compression** (one pass for CRC32, 
