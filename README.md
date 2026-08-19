@@ -289,14 +289,3 @@ confirming the parallel block pipeline is deterministic and correct regardless o
 wall-clock speedup from `--threads` was not benchmarked in that environment for lack of real
 parallelism to measure; on genuine multi-core hardware it should scale close to linearly up to the
 block count, since blocks are fully independent.
-
-## Limitations and possible extensions
-
-- **Single file in, single archive out.** The container format's block-index design would extend
-  cleanly to multiple named entries per archive (a real "add a directory" feature) without changing
-  the core block codec — that's the natural next step if multi-file archiving is needed.
-- **LZ77 window doesn't cross block boundaries** (see trade-offs above).
-- **No password protection / encryption** — this is a compression format, not an archive-with-security
-  format; layering AES-GCM over the final container would be a separate, orthogonal concern.
-- **Two-pass I/O on compression** (one pass for CRC32, one for block reads) — fine for typical files,
-  see trade-offs above for the reasoning.
